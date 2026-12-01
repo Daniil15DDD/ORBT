@@ -105,10 +105,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     func applicationWillTerminate(_ n: Notification) { audio.stop() }
 
+    private var lastHidden: Bool?
+
     func applyVisibility() {
         let d = UserDefaults.standard
         let hideWhenStopped = (d.string(forKey: "fallback") ?? "icon") == "hidden" && media.info == nil
-        item.isVisible = !hideWhenStopped
+        // Setting isVisible writes UserDefaults, which re-fires didChangeNotification; only write on a real change or it loops.
+        // Compare to our last write, not item.isVisible: macOS 26 can keep the getter false (menu bar settings), so it never matches.
+        if lastHidden != hideWhenStopped { lastHidden = hideWhenStopped; item.isVisible = !hideWhenStopped }
         // Audio capture is opt-in: only while playing AND enabled in settings.
         if d.bool(forKey: "reactiveAudio"), media.info?.isPlaying == true { audio.start() } else { audio.stop() }
     }

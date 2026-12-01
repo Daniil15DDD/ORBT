@@ -4,7 +4,7 @@ import SwiftUI
 /// so they never go out of date with the app's icons).
 enum SettingInfo {
     case launchAtLogin, player, popoverClick, artwork, waveform, reactiveAudio, fallback
-    case lockPlayer, glass, lyricsButton, queueButton, tintLyrics, contrast, clockStyle, clockWeight, clockSize, spotify
+    case lockPlayer, glass, autoFullscreen, lyricsButton, queueButton, tintLyrics, contrast, clockStyle, clockWeight, clockSize, spotify
 
     var title: String {
         switch self {
@@ -17,6 +17,7 @@ enum SettingInfo {
         case .fallback: return "When nothing is playing"
         case .lockPlayer: return "Player on the lock screen"
         case .glass: return "Liquid Glass card"
+        case .autoFullscreen: return "Open full screen on lock"
         case .lyricsButton: return "Lyrics button"
         case .queueButton: return "Queue button"
         case .tintLyrics: return "Tint lyrics with the song's colour"
@@ -38,6 +39,7 @@ enum SettingInfo {
         case .reactiveAudio: return "Off: the bars move on their own, in time with the song's tempo. On: they react to the real audio, which makes macOS ask for audio-capture permission. Nothing is recorded or stored."
         case .fallback: return "What the menu bar item shows while nothing is playing."
         case .lockPlayer: return "Shows a small player over the macOS lock screen. Click its cover for the full-screen view."
+        case .autoFullscreen: return "On: when you lock your Mac while music is playing or paused, the full-screen view opens by itself. Off: you see the small card and click its cover to open it. Click anywhere to go back to the card."
         case .glass: return "On: a clear glass card that shows your wallpaper through it. Off: a darker, frosted card."
         case .lyricsButton: return "A button in the corner of the full-screen view opens time-synced lyrics. They are looked up on lrclib.net, which receives the song title, artist and length."
         case .queueButton: return "A button in the corner of the full-screen view shows the next songs: the Apple Music playlist, or Spotify's real queue once Spotify is connected."
@@ -72,6 +74,8 @@ enum SettingInfo {
                     InfoTile("Hidden") { MiniMenuBar(item: AnyView(EmptyView())) }]
         case .lockPlayer:
             return [InfoTile("On") { MiniLock() }, InfoTile("Off") { MiniLock(card: false) }]
+        case .autoFullscreen:
+            return [InfoTile("On: full screen") { MiniLock(card: false) }, InfoTile("Off: small card") { MiniLock() }]
         case .glass:
             return [InfoTile("On: clear glass") { MiniLock(clear: true) }, InfoTile("Off: frosted") { MiniLock(clear: false) }]
         case .lyricsButton:

@@ -333,14 +333,13 @@ final class WaveBarsView: NSView {
                 let r = rhythm[i]
                 let values = (r.heights + [r.heights[0]]).map { max($0 * maxH, self.w) }
                 l.bounds = CGRect(x: 0, y: 0, width: w, height: values[0])
-                if !reduce {
-                    let a = CAKeyframeAnimation(keyPath: "bounds.size.height")
-                    a.values = values
-                    a.calculationMode = .cubic          // a smooth curve through the points, no corners
-                    a.duration = r.period
-                    a.repeatCount = .infinity
-                    l.add(a, forKey: "wave")
-                }
+                // Always moves, even with Reduce Motion: the moving bars are what tell you music is playing.
+                let a = CAKeyframeAnimation(keyPath: "bounds.size.height")
+                a.values = values
+                a.calculationMode = .cubic          // a smooth curve through the points, no corners
+                a.duration = r.period
+                a.repeatCount = .infinity
+                l.add(a, forKey: "wave")
                 fade(l, to: 0.95)
             } else {
                 l.bounds = CGRect(x: 0, y: 0, width: w, height: w)
@@ -1770,6 +1769,8 @@ final class LockScreenController {
         card.setActive(true)
         cardPanel.ignoresMouseEvents = false
         cardPanel.orderFrontRegardless()
+        // Same path as a click on the cover; only with a song, since full screen is built from its artwork.
+        if UserDefaults.standard.bool(forKey: "lockAutoFullscreen"), media.info != nil { setFullscreen(true) }
     }
 
     private func hide() {

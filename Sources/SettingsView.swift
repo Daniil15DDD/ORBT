@@ -11,6 +11,7 @@ struct SettingsView: View {
     @AppStorage("reactiveAudio") private var reactiveAudio = false
     @AppStorage("lockScreenPlayer") private var lockScreenPlayer = true
     @AppStorage("lockLiquidGlass") private var lockLiquidGlass = true
+    @AppStorage("lockAutoFullscreen") private var lockAutoFullscreen = false
     @AppStorage("lockContrast") private var lockContrast = "auto"
     @AppStorage("lockClockStyle") private var lockClockStyle = "serif"
     @AppStorage("lockClockWeight") private var lockClockWeight = "light"
@@ -103,6 +104,7 @@ struct SettingsView: View {
                 Toggle(isOn: $lockLiquidGlass) { InfoLabel("Glass card", .glass, icon: "square.on.square") }.disabled(!lockScreenPlayer)
             }
             Section("Full screen") {
+                Toggle(isOn: $lockAutoFullscreen) { InfoLabel("Open on lock", .autoFullscreen, icon: "arrow.up.left.and.arrow.down.right") }
                 Toggle(isOn: $showLyricsButton) { InfoLabel("Lyrics", .lyricsButton, icon: "quote.bubble") }
                 Toggle(isOn: $tintLyrics) { InfoLabel("Colour lyrics", .tintLyrics, icon: "paintpalette") }.disabled(!showLyricsButton)
                 Toggle(isOn: $showQueueButton) { InfoLabel("Queue", .queueButton, icon: "list.bullet") }
