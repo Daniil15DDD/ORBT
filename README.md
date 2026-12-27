@@ -15,6 +15,8 @@
 
 </div>
 
+<p align="center"><img src=".github/status.svg" alt="Status card: how finished ORBT is, my own scores, what works well, what could be better and what is next" width="100%"></p>
+
 ## Why
 
 macOS shows a plain icon for Now Playing. ORBT shows the **real cover** instead, like the iPhone's Dynamic Island. Click it for a small player.

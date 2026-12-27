@@ -1,0 +1,14 @@
+name: Status card
+on:
+  push:
+    branches: [main]
+    paths: [status.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Daniil15DDD/Daniil15DDD/status@main
