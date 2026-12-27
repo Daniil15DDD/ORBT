@@ -15,7 +15,7 @@
 
 </div>
 
-<p align="center"><img src=".github/status.svg" alt="Status card: how finished ORBT is, my own scores, what works well, what could be better and what is next" width="100%"></p>
+<p align="center"><img src=".github/status.svg" alt="Status card: how finished ORBT is, how happy I am with it and what is next" width="100%"></p>
 
 ## Why
 

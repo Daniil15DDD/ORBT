@@ -3,27 +3,6 @@
   "colour": "#c3cedd",
   "finished": 90,
   "headline": "Nearly there",
-  "note": "Fully usable today. A few things left before I call it done.",
-  "scores": {
-    "Happy with it": 8.7,
-    "Features": 8,
-    "Design": 8,
-    "Easy to install": 9
-  },
-  "lists": {
-    "Works well": [
-      "Real album art in the menu bar",
-      "Lock screen player with lyrics",
-      "About 1% CPU while playing"
-    ],
-    "Still rough": [
-      "Fonts need fixing",
-      "Not notarized by Apple yet"
-    ],
-    "Next": [
-      "Better fonts",
-      "A few more features"
-    ]
-  },
-  "stamp": "My own scores"
+  "happy": 8.7,
+  "next": "Better fonts and a few more features"
 }
