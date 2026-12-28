@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/status.svg" alt="Status card: how finished ORBT is, how happy I am with it and what is next" width="100%"></p>
+
 <div align="center">
 
 <img src="assets/hero.png?v=6" alt="ORBT: album cover and waveform in the macOS menu bar" width="100%">
@@ -14,8 +16,6 @@
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/barabashka123)
 
 </div>
-
-<p align="center"><img src=".github/status.svg" alt="Status card: how finished ORBT is, how happy I am with it and what is next" width="100%"></p>
 
 ## Why
 
